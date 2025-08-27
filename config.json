@@ -1,5 +1,5 @@
 {
-  "etherscanApiKey": "A8AU5BSQTPSM4ZEC6ATJ9UYKF87D1AQ5RT",
+  "etherscanApiKey": "",
   "rateLimitDelay": 1000,
   "maxRetries": 3,
   "inputFile": "data/wallet_addresses.csv",

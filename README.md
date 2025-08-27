@@ -29,15 +29,31 @@ pip install -r requirements.txt
 
 ## Configuration
 
-1. Update `config.json` with your Etherscan API key:
+1. **Set up environment variables**: Copy `.env.example` to `.env` and add your Etherscan API key:
+   ```bash
+   cp .env.example .env
+   ```
+   
+   Edit `.env` and add your API key:
+   ```env
+   ETHERSCAN_API_KEY=YOUR_ETHERSCAN_API_KEY_HERE
+   ```
+
+2. **Configure chains and settings**: The `config.json` file contains chain configurations and settings:
    ```json
    {
-     "etherscanApiKey": "YOUR_API_KEY_HERE",
-     ...
+     "etherscanApiKey": "",  # Leave empty - API key is loaded from environment
+     "rateLimitDelay": 1000,
+     "maxRetries": 3,
+     "inputFile": "data/wallet_addresses.csv",
+     "outputFile": "data/wallet_balances.csv",
+     "chains": {
+       # Chain configurations...
+     }
    }
    ```
 
-2. Create `data/wallet_addresses.csv` with wallet addresses:
+3. **Create wallet addresses file**: Create `data/wallet_addresses.csv` with wallet addresses:
    ```csv
    wallet_address
    0x1234567890abcdef1234567890abcdef12345678
@@ -48,7 +64,7 @@ pip install -r requirements.txt
 
 ### Verification Script
 
-Test the API connection and check balances for a single address:
+Test the API connection and check balances for a single address. The script will automatically use the API key from your `.env` file:
 
 ```bash
 python verify_balance.py
@@ -56,9 +72,18 @@ python verify_balance.py
 
 ### Full Collection Script
 
-Run the complete balance collection for all addresses in the CSV:
+Run the complete balance collection for all addresses in the CSV. The script will automatically use the API key from your `.env` file:
 
 ```bash
+python wallet_balance_collector.py
+```
+
+### Alternative: Environment Variable
+
+You can also set the API key as an environment variable directly:
+
+```bash
+export ETHERSCAN_API_KEY=YOUR_API_KEY_HERE
 python wallet_balance_collector.py
 ```
 
@@ -85,15 +110,20 @@ The script generates `data/wallet_balances.csv` with the following columns:
 
 ```
 wallet-balance-checker-python/
-├── config.json              # Configuration file
-├── verify_balance.py        # Verification script
+├── .env.example             # Environment variables template
+├── .gitignore              # Git ignore rules
+├── config.json             # Configuration file (chains, settings)
+├── verify_balance.py       # Verification script
 ├── wallet_balance_collector.py  # Main collection script
-├── requirements.txt         # Python dependencies
+├── requirements.txt        # Python dependencies
 ├── data/
-│   ├── wallet_addresses.csv    # Input: wallet addresses
-│   └── wallet_balances.csv     # Output: collected balances
-└── README.md                # This file
+│   ├── test_addresses.csv     # Sample/test addresses (tracked in git)
+│   ├── wallet_addresses.csv   # Input: wallet addresses (ignored)
+│   └── wallet_balances.csv    # Output: collected balances (ignored)
+└── README.md               # This file
 ```
+
+**Note**: The `.env` file (not shown) should be created locally and contains your API key. It is excluded from git for security.
 
 ## Error Handling
 

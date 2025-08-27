@@ -1,5 +1,6 @@
 import requests
 import json
+import os
 from decimal import Decimal
 
 def get_native_balance(api_key, address, chain_id=1):
@@ -77,8 +78,11 @@ def main():
     print("Etherscan API Balance Verification Script")
     print("=" * 50)
     
-    # Get user input
-    api_key = input("Enter your Etherscan API key: ").strip()
+    # Get API key from environment variable or user input
+    api_key = os.environ.get("ETHERSCAN_API_KEY", "")
+    if not api_key:
+        api_key = input("Enter your Etherscan API key: ").strip()
+    
     address = input("Enter wallet address to check: ").strip()
     
     print(f"\nChecking balances for address: {address}")

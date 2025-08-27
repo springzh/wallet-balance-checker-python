@@ -57,3 +57,4 @@ data/*
 config.local.json
 *.key
 *.pem
+.env

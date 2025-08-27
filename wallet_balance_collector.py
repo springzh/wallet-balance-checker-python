@@ -2,6 +2,7 @@ import requests
 import csv
 import json
 import time
+import os
 from datetime import datetime
 from decimal import Decimal
 from typing import Dict, List, Optional
@@ -13,13 +14,13 @@ class WalletBalanceCollector:
         self.max_retries = self.config.get("maxRetries", 3)
         
     def load_config(self, config_file: str) -> Dict:
-        """Load configuration from JSON file"""
+        """Load configuration from JSON file and environment variables"""
         try:
             with open(config_file, 'r') as f:
-                return json.load(f)
+                config = json.load(f)
         except FileNotFoundError:
             print(f"Config file {config_file} not found. Using default configuration.")
-            return {
+            config = {
                 "etherscanApiKey": "",
                 "rateLimitDelay": 1000,
                 "maxRetries": 3,
@@ -38,6 +39,12 @@ class WalletBalanceCollector:
                     }
                 }
             }
+        
+        # Load API key from environment variables if not set in config
+        if not config.get("etherscanApiKey"):
+            config["etherscanApiKey"] = os.environ.get("ETHERSCAN_API_KEY", "")
+        
+        return config
     
     def read_wallet_addresses(self) -> List[str]:
         """Read wallet addresses from CSV file"""
@@ -154,7 +161,9 @@ class WalletBalanceCollector:
         """Main balance collection process"""
         api_key = self.config.get("etherscanApiKey")
         if not api_key:
-            api_key = input("Enter your Etherscan API key: ").strip()
+            api_key = os.environ.get("ETHERSCAN_API_KEY", "")
+            if not api_key:
+                api_key = input("Enter your Etherscan API key: ").strip()
             self.config["etherscanApiKey"] = api_key
         
         addresses = self.read_wallet_addresses()
