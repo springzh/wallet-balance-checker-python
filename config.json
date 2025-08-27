@@ -1,0 +1,88 @@
+{
+  "etherscanApiKey": "A8AU5BSQTPSM4ZEC6ATJ9UYKF87D1AQ5RT",
+  "rateLimitDelay": 1000,
+  "maxRetries": 3,
+  "inputFile": "data/wallet_addresses.csv",
+  "outputFile": "data/wallet_balances.csv",
+  "chains": {
+    "ethereum": {
+      "name": "Ethereum Mainnet",
+      "chainId": 1,
+      "etherscanApiUrl": "https://api.etherscan.io",
+      "nativeToken": {
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "tokens": [
+        {
+          "symbol": "USDT",
+          "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "decimals": 6
+        }
+      ]
+    },
+    "arbitrum": {
+      "name": "Arbitrum One",
+      "chainId": 42161,
+      "etherscanApiUrl": "https://api.arbiscan.io",
+      "nativeToken": {
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "tokens": [
+        {
+          "symbol": "USDT",
+          "address": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "address": "0xFF970A61A04b1cA14834A43f5dE4533eBDDB5CC8",
+          "decimals": 6
+        }
+      ]
+    },
+    "base": {
+      "name": "Base Mainnet",
+      "chainId": 8453,
+      "etherscanApiUrl": "https://api.basescan.org",
+      "nativeToken": {
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "decimals": 6
+        }
+      ]
+    },
+    "optimism": {
+      "name": "OP Mainnet",
+      "chainId": 10,
+      "etherscanApiUrl": "https://api-optimistic.etherscan.io",
+      "nativeToken": {
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "tokens": [
+        {
+          "symbol": "USDT",
+          "address": "0x94b008aA00579c1307B0EF2c499aD98a8ce58e58",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "address": "0x7F5c764cBc14f9669B88837ca1490cCa17c31607",
+          "decimals": 6
+        }
+      ]
+    }
+  }
+}
